@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haritham | Admin Login</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #176b3a, #c5e99b);
+    }
+
+    .login-card {
+      width: 90%;
+      max-width: 420px;
+      padding: 38px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 12px 35px #0002;
+    }
+
+    .logo {
+      text-align: center;
+      font-size: 42px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #176b3a;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #66736a;
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      margin: 16px 0 7px;
+      font-weight: bold;
+      color: #34443a;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccd8ce;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 24px;
+      background: #168447;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    #message {
+      margin-top: 16px;
+      text-align: center;
+      color: #c62828;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-card">
+    <div class="logo">🌱</div>
+    <h1>Haritham</h1>
+    <p class="subtitle">Admin Dashboard Login</p>
+
+    <form id="loginForm">
+      <label for="email">Email Address</label>
+      <input id="email" type="email" required
+             placeholder="Enter admin email">
+
+      <label for="password">Password</label>
+      <input id="password" type="password" required
+             placeholder="Enter password">
+
+      <button id="loginBtn" type="submit">Login</button>
+      <p id="message"></p>
+    </form>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const message = document.getElementById('message');
+    const loginBtn = document.getElementById('loginBtn');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      message.textContent = '';
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'Checking...';
+
+      try {
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+
+        const { data, error } =
+          await supabaseClient.auth.signInWithPassword({
+            email,
+            password
+          });
+
+        if (error) throw error;
+
+        const { data: profile, error: profileError } =
+          await supabaseClient
+            .from('profiles')
+            .select('role')
+            .eq('id', data.user.id)
+            .single();
+
+        if (profileError || profile?.role !== 'admin') {
+          await supabaseClient.auth.signOut();
+          throw new Error('This account does not have admin access.');
+        }
+
+        window.location.href = 'index.html';
+
+      } catch (error) {
+        message.textContent = error.message;
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'Login';
+      }
+    });
+  </script>
+</body>
+</html>

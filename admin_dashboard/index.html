@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haritham | Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">🌱</div>
+        <h2>Smart Waste<br>Management</h2>
+        <p>Admin Dashboard</p>
+      </div>
+      <nav id="nav">
+        <button class="nav-item active" data-page="Dashboard">📊 <span>Dashboard</span></button>
+        <button class="nav-item" data-page="Harithakarmasena">👥 <span>Harithakarmasena</span></button>
+        <button class="nav-item" data-page="Workers">👷 <span>Workers</span></button>
+        <button class="nav-item" data-page="Panchayat">🏢 <span>Panchayat</span></button>
+        <button class="nav-item" data-page="Ward Details">🏙️ <span>Ward Details</span></button>
+        <button class="nav-item" data-page="Area">📍 <span>Area</span></button>
+        <button class="nav-item" data-page="Timetable">🗓️ <span>Timetable</span></button>
+        <button class="nav-item" data-page="User Requests">📨 <span>User Requests</span></button>
+        <button class="nav-item" data-page="Payments">💳 <span>Payments</span></button>
+        <button class="nav-item" data-page="Attendance">📋 <span>Attendance</span></button>
+        <button class="nav-item" data-page="Complaints">🗣️ <span>Complaints</span></button>
+        <button class="nav-item" data-page="Messages">
+  💬 <span>Messages</span>
+</button>
+      </nav>
+      <div class="sidebar-foot">Haritham • Waste collection system</div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><small>SMART WASTE MANAGEMENT</small>
+          <h1 id="welcome">Welcome back, Admin!</h1>
+        </div>
+       <div style="display:flex; align-items:center; gap:12px;">
+  <div class="admin-pill"><span>A</span> Admin</div>
+  <button id="logoutBtn" class="btn">Logout</button>
+</div>
+</header>
+      <section id="content" class="content"></section>
+      <footer>Haritham Smart Waste Management • Admin demonstration</footer>
+    </main>
+  </div>
+  <div id="modal" class="modal hidden">
+    <div class="modal-card"><button class="close" id="closeModal">×</button>
+      <h2 id="modalTitle">Add record</h2>
+      <form id="recordForm"></form>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
